@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas, Parul Ma'am · Nova Glass Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #eef4ff;
+      --bg-2: #e4f7ee;
+      --bg-3: #f7f3ff;
+      --glass: rgba(255, 255, 255, 0.74);
+      --glass-strong: rgba(255, 255, 255, 0.90);
+      --border: rgba(148, 163, 184, 0.34);
+      --ink: #0f172a;
+      --muted: #475569;
+      --blue: #2563eb;
+      --mint: #059669;
+      --crimson: #e11d48;
+      --gold: #d97706;
+      --shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(59, 130, 246, 0.22), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.18), transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(139, 92, 246, 0.16), transparent 50%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
+      line-height: 1.68;
+      overflow-x: hidden;
+    }
+
+    .aurora-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: 0;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 340px; height: 340px; top: -80px; left: -60px; background: rgba(96, 165, 250, 0.32); }
+    .orb-2 { width: 380px; height: 380px; bottom: -100px; right: -80px; background: rgba(52, 211, 153, 0.26); animation-delay: -5s; }
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(26px, 18px) scale(1.08); }
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .nav-shell {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      max-width: 1080px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+    }
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 0.92rem;
+    }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 10px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      color: #fff; font-size: 0.85rem;
+    }
+    .nav-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .nav-pill {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-pill:hover, .nav-pill.is-active {
+      background: rgba(37, 99, 235, 0.10);
+      color: var(--blue);
+      border-color: rgba(37, 99, 235, 0.25);
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 26px 16px 72px;
+    }
+
+    .screen { display: none; animation: fadeRise 0.35s ease; }
+    .screen.is-active { display: block; }
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: clamp(24px, 4.5vw, 48px);
+      box-shadow: var(--shadow);
+    }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.85); border: 1px solid var(--border); color: var(--blue);
+    }
+    .pill-mint { color: var(--mint); }
+    .pill-gold { color: var(--gold); }
+
+    h1, h2, h3 {
+      font-family: "Space Grotesk", sans-serif;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); }
+    h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); }
+    .lead { color: var(--muted); font-size: 1.05rem; max-width: 68ch; margin: 0 0 22px; }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+    .metric-tile {
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 20px;
+    }
+    .metric-num {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--blue);
+    }
+    .metric-label { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+
+    .letter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .letter-panel {
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+    }
+    .letter-panel p { margin: 0 0 14px; font-size: 0.98rem; color: #1e293b; }
+    .letter-panel p:last-child { margin-bottom: 0; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .actions-center { justify-content: center; }
+
+    .btn {
+      border: none; border-radius: 999px; padding: 13px 26px;
+      font-weight: 700; font-size: 0.94rem; cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #059669);
+      color: #fff;
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.25);
+    }
+    .btn-ghost {
+      background: var(--glass-strong);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-yes { background: #059669; color: #fff; padding: 14px 40px; font-size: 1.1rem; }
+    .btn-no { background: var(--crimson); color: #fff; padding: 12px 28px; font-size: 1rem; position: relative; }
+
+    .stage-box { text-align: center; padding: 28px 12px; }
+    .btn-stage {
+      display: flex; justify-content: center; align-items: center; gap: 20px;
+      min-height: 112px; flex-wrap: wrap; margin-top: 16px;
+    }
+
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .gift-tile {
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 22px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .gift-tile:hover {
+      transform: translateY(-6px);
+      border-color: rgba(37, 99, 235, 0.55);
+      box-shadow: 0 20px 44px rgba(37, 99, 235, 0.14);
+    }
+    .gift-icon { font-size: 2rem; }
+    .gift-title { font-family: "Space Grotesk", sans-serif; font-size: 1.18rem; font-weight: 700; color: var(--ink); }
+    .gift-desc { font-size: 0.88rem; color: var(--muted); }
+
+    /* Quiz */
+    .quiz-card {
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    .quiz-card.is-correct { border-color: #059669; background: rgba(236, 253, 245, 0.92); }
+    .quiz-card.is-wrong { border-color: #e11d48; background: rgba(255, 241, 242, 0.92); }
+    .quiz-q { font-weight: 700; margin: 0 0 10px; color: var(--ink); }
+    .quiz-code {
+      background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 14px;
+      font-family: "JetBrains Mono", monospace; font-size: 0.84rem; overflow-x: auto; margin: 8px 0 12px;
+    }
+    .quiz-opt {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 7px 10px; border-radius: 10px; cursor: pointer; color: #334155;
+    }
+    .quiz-opt:hover { background: rgba(37, 99, 235, 0.06); }
+    .quiz-explain {
+      margin-top: 10px; padding: 10px 14px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.85); border-left: 4px solid var(--blue); font-size: 0.88rem;
+    }
+    .score-banner {
+      margin-top: 22px; padding: 22px; border-radius: 20px; text-align: center;
+      background: rgba(236, 253, 245, 0.95); border: 1px solid #059669;
+    }
+
+    /* Cute Mini Game: Binary Snowflake Catcher */
+    .game-hud {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 14px; font-weight: 700;
+    }
+    #game-canvas {
+      width: 100%; max-width: 780px; height: 360px; display: block; margin: 0 auto;
+      border-radius: 22px; background: linear-gradient(180deg, #dbeafe 0%, #f0fdf4 100%);
+      border: 1px solid var(--border); touch-action: none;
+    }
+    .touch-controls { display: flex; justify-content: center; gap: 14px; margin-top: 14px; }
+
+    /* Polyglot Wall */
+    .lang-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px; margin-top: 18px;
+    }
+    .lang-card {
+      background: var(--glass-strong); border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px;
+    }
+    .lang-name { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); font-weight: 700; }
+    .lang-code { font-family: "JetBrains Mono", monospace; font-size: 0.85rem; margin-top: 8px; color: #0f172a; white-space: pre-wrap; }
+
+    /* Constellation */
+    .constellation-box {
+      margin-top: 18px; padding: 24px; border-radius: 22px;
+      background: #0f172a; color: #f8fafc;
+    }
+    .star-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 14px; }
+    .star-btn {
+      border: 1px solid rgba(148, 163, 184, 0.35); background: rgba(255, 255, 255, 0.06);
+      color: #f8fafc; border-radius: 16px; padding: 16px; cursor: pointer; font-weight: 600;
+    }
+    .star-btn:hover { border-color: #60a5fa; background: rgba(96, 165, 250, 0.16); }
+    .star-readout { margin-top: 16px; font-size: 1rem; color: #93c5fd; min-height: 28px; }
+
+    .site-footer {
+      text-align: center; padding: 24px 16px 40px; color: var(--muted); font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora-orb orb-1" aria-hidden="true"></div>
+  <div class="aurora-orb orb-2" aria-hidden="true"></div>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <div class="nav-shell">
+    <nav class="nav-bar" aria-label="Primary Navigation">
+      <div class="brand">
+        <span class="brand-mark">✦</span>
+        <span>NOVA GLASS · PARUL MA'AM</span>
+      </div>
+      <div class="nav-pills">
+        <button type="button" class="nav-pill is-active" data-nav="intro" onclick="go('intro')">Greeting</button>
+        <button type="button" class="nav-pill" data-nav="question" onclick="go('question')">Marks Check</button>
+        <button type="button" class="nav-pill" data-nav="hub" onclick="go('hub')">Gift Boxes</button>
+        <button type="button" class="nav-pill" data-nav="quiz" onclick="go('quiz')">10-Q Quiz</button>
+        <button type="button" class="nav-pill" data-nav="game" onclick="go('game')">Cute Game</button>
+      </div>
+    </nav>
+  </div>
+
+  <main class="app-shell">
+    <!-- 1. INTRO -->
+    <section id="screen-intro" class="screen is-active">
+      <article class="glass-card">
+        <div class="pill-row">
+          <span class="pill">Merry Christmas 2026</span>
+          <span class="pill pill-mint">Programming &amp; Logic</span>
+          <span class="pill pill-gold">Nova Glass Edition</span>
+        </div>
+        <h1>Merry Christmas, Parul Ma'am</h1>
+        <p class="lead">
+          A luminous, respectful tribute from <strong>a homo sapiens</strong> — celebrating your
+          patience, clarity, and the quiet brilliance you bring to every student's future.
+        </p>
+
+        <div class="metrics-grid">
+          <div class="metric-tile">
+            <div class="metric-num">100%</div>
+            <div class="metric-label">Dedication to Student Growth</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-num">4 Gifts</div>
+            <div class="metric-label">Tribute, 10-Q Quiz, Game &amp; Polyglot</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-num">0 Bugs</div>
+            <div class="metric-label">In Your Warmth &amp; Mentorship</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-num">2027</div>
+            <div class="metric-label">Wishing Joy &amp; Peace Ahead</div>
+          </div>
+        </div>
+
+        <div class="letter-grid">
+          <div class="letter-panel">
+            <p>
+              Ma'am, great teachers do not merely hand over syntax—they reshape how a human mind
+              meets uncertainty. When code refuses to compile or logic feels tangled, your calm
+              guidance turns frustration into curiosity and teaches us to think like engineers.
+            </p>
+            <p>
+              You are genuinely my favourite teacher because you care about who we are becoming
+              beyond every exam sheet.
+            </p>
+          </div>
+          <div class="letter-panel">
+            <p>
+              Thank you for every lab check, every patient explanation, and every standard of
+              excellence you set for us.
+            </p>
+            <p>
+              Wishing you and your entire family a radiant, peaceful Christmas filled with laughter,
+              good health, and lasting happiness.
+            </p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" onclick="go('question')">Enter Your Surprise →</button>
+          <button type="button" class="btn btn-ghost" onclick="go('hub')">Skip to All 4 Gift Boxes</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 2. PLAYFUL QUESTION -->
+    <section id="screen-question" class="screen">
+      <article class="glass-card stage-box">
+        <span class="pill">One Honest Question</span>
+        <h2>So Ma'am, will you increase my Mid-Term II marks?</h2>
+        <p id="q-reaction" class="lead" style="margin: 0 auto;">
+          Go ahead and try touching NO — the glass interface has a mind of its own.
+        </p>
+        <div class="btn-stage">
+          <button id="yes-btn" type="button" class="btn btn-yes" onclick="go('after-yes')">YES</button>
+          <button id="no-btn" type="button" class="btn btn-no" onmouseenter="dodgeNo()" onclick="dodgeNo()">NO</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. AFTER YES -->
+    <section id="screen-after-yes" class="screen">
+      <article class="glass-card stage-box">
+        <span class="pill pill-mint">Sincere Reflection</span>
+        <h2>Thank you, Ma'am — and honestly...</h2>
+        <p class="lead" style="margin: 12px auto 0;">
+          I know my marks depend completely on me—on how much I studied, practiced, and wrote in
+          the exam. What truly matters is that you tried your absolute best for all of us
+          students, and that effort means more to me than any bonus mark ever could.
+        </p>
+        <div class="actions actions-center">
+          <button type="button" class="btn btn-primary" onclick="go('hub')">Open Your Christmas Gift Boxes →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. HUB (2 CORE + 2 BONUS GIFTS) -->
+    <section id="screen-hub" class="screen">
+      <article class="glass-card">
+        <span class="pill">Holiday Vault</span>
+        <h2>Your Christmas Gift Boxes</h2>
+        <p class="lead">
+          Includes your two signature boxes (Gratitude Letter &amp; 10-Question Quiz) plus a cute
+          mini-game and a multi-language holiday constellation.
+        </p>
+        <div class="gifts-grid">
+          <button type="button" class="gift-tile" onclick="go('letter')">
+            <span class="gift-icon">💌</span>
+            <span class="gift-title">Gift 1 · Gratitude &amp; Family Wish</span>
+            <span class="gift-desc">A philosophical tribute to your teaching and a warm blessing for your family.</span>
+          </button>
+          <button type="button" class="gift-tile" onclick="go('quiz')">
+            <span class="gift-icon">🧠</span>
+            <span class="gift-title">Gift 2 · 10-Question Hard Quiz</span>
+            <span class="gift-desc">Professor-grade programming &amp; CS questions with instant explanations.</span>
+          </button>
+          <button type="button" class="gift-tile" onclick="go('game')">
+            <span class="gift-icon">❄️</span>
+            <span class="gift-title">Gift 3 · Cute Snowflake Catcher</span>
+            <span class="gift-desc">A relaxing 30-second Christmas mini-game to unwind.</span>
+          </button>
+          <button type="button" class="gift-tile" onclick="go('polyglot')">
+            <span class="gift-icon">🌐</span>
+            <span class="gift-title">Gift 4 · Polyglot &amp; Star Vault</span>
+            <span class="gift-desc">Christmas greetings in Python, C, Rust &amp; JS plus interactive stars.</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 5. GIFT 1: GRATITUDE LETTER -->
+    <section id="screen-letter" class="screen">
+      <article class="glass-card">
+        <span class="pill pill-mint">Gift 1 · Appreciation</span>
+        <h2>Why You Mean So Much to Us, Parul Ma'am</h2>
+        <div class="letter-grid">
+          <div class="letter-panel">
+            <p>
+              Technology evolves every season, yet the human warmth of a dedicated educator never
+              goes out of date. You have given us more than lecture notes—you have given us
+              confidence when a problem first looked impossible.
+            </p>
+          </div>
+          <div class="letter-panel">
+            <p>
+              May Christmas fill your home with peace, health, joy, and proud moments—and may 2027
+              reward every ounce of care you pour into your students.
+            </p>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" onclick="go('quiz')">Start the 10-Question Quiz →</button>
+          <button type="button" class="btn btn-ghost" onclick="go('hub')">← Back to Gift Boxes</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 6. GIFT 2: 10-QUESTION HARD QUIZ -->
+    <section id="screen-quiz" class="screen">
+      <article class="glass-card">
+        <span class="pill pill-gold">Gift 2 · Hard Mode (10 Questions)</span>
+        <h2>Programming &amp; Systems Challenge</h2>
+        <p class="lead">Crafted for an experienced professor — covers memory, UB, types, macros, and complexity.</p>
+        <div id="quiz-container"></div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" onclick="gradeQuiz()">Evaluate Score</button>
+          <button type="button" class="btn btn-ghost" onclick="resetQuiz()">Reset Quiz</button>
+          <button type="button" class="btn btn-ghost" onclick="go('hub')">← Back to Gift Boxes</button>
+        </div>
+        <div id="score-banner" class="score-banner" hidden>
+          <h3 id="score-title" style="color: #065f46;"></h3>
+          <p id="score-sub" style="margin: 0; color: #047857;"></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 7. GIFT 3: CUTE MINI GAME -->
+    <section id="screen-game" class="screen">
+      <article class="glass-card">
+        <span class="pill">Gift 3 · Cute Time-Pass</span>
+        <h2>Holiday Bit Catcher</h2>
+        <div class="game-hud">
+          <span>Score: <strong id="game-score">0</strong></span>
+          <span>Time: <strong id="game-time">30</strong>s</span>
+          <button type="button" class="btn btn-primary" onclick="startGame()">Start / Restart</button>
+        </div>
+        <canvas id="game-canvas" width="780" height="360"></canvas>
+        <div class="touch-controls">
+          <button type="button" class="btn btn-ghost" onclick="moveBasket(-36)">← Left</button>
+          <button type="button" class="btn btn-ghost" onclick="moveBasket(36)">Right →</button>
+        </div>
+        <div class="actions actions-center">
+          <button type="button" class="btn btn-ghost" onclick="go('hub')">← Back to Gift Boxes</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 8. GIFT 4: POLYGLOT & CONSTELLATION -->
+    <section id="screen-polyglot" class="screen">
+      <article class="glass-card">
+        <span class="pill pill-mint">Gift 4 · Multi-Language &amp; Stars</span>
+        <h2>Christmas Across Languages</h2>
+        <div class="lang-grid">
+          <div class="lang-card">
+            <div class="lang-name">Python</div>
+            <pre class="lang-code">def wish():
+    return "Merry Christmas, Ma'am!"</pre>
+          </div>
+          <div class="lang-card">
+            <div class="lang-name">C (ISO)</div>
+            <pre class="lang-code">puts("Zero bugs, endless joy!");</pre>
+          </div>
+          <div class="lang-card">
+            <div class="lang-name">Rust</div>
+            <pre class="lang-code">let peace = Some("2027");</pre>
+          </div>
+          <div class="lang-card">
+            <div class="lang-name">JavaScript</div>
+            <pre class="lang-code">console.log("Thank you, Ma'am!");</pre>
+          </div>
+        </div>
+
+        <div class="constellation-box">
+          <h3 style="color: #fff;">Interactive Gratitude Stars</h3>
+          <div class="star-grid">
+            <button type="button" class="star-btn" onclick="showStar('Patience — You turn confusion into clarity.')">✦ Star I · Patience</button>
+            <button type="button" class="star-btn" onclick="showStar('Mentorship — You prepare us for real engineering.')">✦ Star II · Mentorship</button>
+            <button type="button" class="star-btn" onclick="showStar('Grace — Every lecture leaves students proud.')">✦ Star III · Grace</button>
+            <button type="button" class="star-btn" onclick="showStar('Blessings — Warmth and health to your family.')">✦ Star IV · Family</button>
+          </div>
+          <div id="star-readout" class="star-readout">Tap a star to read a wish.</div>
+        </div>
+
+        <div class="actions actions-center">
+          <button type="button" class="btn btn-ghost" onclick="go('hub')">← Back to Gift Boxes</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Nova Glass Edition · Made with respect by a homo sapiens · Merry Christmas 2026
+  </footer>
+
+  <script>
+    function go(id) {
+      var target = document.getElementById("screen-" + id);
+      if (!target) return;
+      document.querySelectorAll(".screen").forEach(function (s) { s.classList.remove("is-active"); });
+      target.classList.add("is-active");
+      document.querySelectorAll(".nav-pill").forEach(function (p) {
+        p.classList.toggle("is-active", p.getAttribute("data-nav") === id);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    var dodges = 0;
+    function dodgeNo() {
+      dodges++;
+      var noBtn = document.getElementById("no-btn");
+      var yesBtn = document.getElementById("yes-btn");
+      var rx = document.getElementById("q-reaction");
+      if (noBtn) noBtn.style.transform = "translate(" + ((Math.random() - 0.5) * 190) + "px," + ((Math.random() - 0.5) * 72) + "px)";
+      if (yesBtn) yesBtn.style.transform = "scale(" + Math.min(1.55, 1 + dodges * 0.12) + ")";
+      if (rx) rx.textContent = dodges < 3 ? "Nice try — NO keeps sliding out of reach!" : "YES is the only glass-approved answer!";
+    }
+
+    function showStar(msg) {
+      var el = document.getElementById("star-readout");
+      if (el) el.textContent = msg;
+    }
+
+    // Gentle snow canvas
+    (function initSnow() {
+      var c = document.getElementById("snow-canvas");
+      if (!c || !c.getContext) return;
+      var ctx = c.getContext("2d");
+      var flakes = [];
+      function resize() { c.width = window.innerWidth; c.height = window.innerHeight; }
+      resize(); window.addEventListener("resize", resize);
+      for (var i = 0; i < 42; i++) {
+        flakes.push({ x: Math.random() * c.width, y: Math.random() * c.height, r: 1.5 + Math.random() * 2.5, s: 0.6 + Math.random() * 1.2 });
+      }
+      function tick() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = "rgba(255,255,255,0.75)";
+        flakes.forEach(function (f) {
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+          f.y += f.s; if (f.y > c.height) { f.y = -6; f.x = Math.random() * c.width; }
+        });
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+
+    // 10 Hard Questions
+    var questions = [
+      { q: "1. In ISO C (not C++), what does sizeof('A') evaluate to?", code: 'printf("%zu\n", sizeof('A'));', opts: ["1", "2", "4 (character constants have type int in C)", "Undefined behavior"], ans: 2, explain: "In ISO C, character constants have type int, so sizeof('A') equals sizeof(int)." },
+      { q: "2. Which statement causes Undefined Behavior under C11/C17 rules?", opts: ["int x = 5; x += 1;", "int i = 1; i = i++ + ++i;", "int *p = NULL; free(p);", "char s[] = "hi";"], ans: 1, explain: "Unsequenced modifications of i cause Undefined Behavior." },
+      { q: "3. What does this declarator represent?", code: "int (*(*fp)(int))[5];", opts: ["Array of 5 function pointers", "Pointer to function(int) returning pointer to array[5] of int", "Function returning array", "Pointer to array of pointers"], ans: 1, explain: "Inside-out: fp -> function(int) -> pointer to int[5]." },
+      { q: "4. Returning the address of a local non-static variable yields:", opts: ["Heap promotion", "Persistence until exit", "Dangling pointer (UB on dereference)", "Guaranteed NULL"], ans: 2, explain: "Automatic storage ends on function return." },
+      { q: "5. Output for 4-byte int?", code: 'int a[4]={10,20,30,40}; int *p=(int*)(&a+1); printf("%d",*(p-1));', opts: ["10", "20", "30", "40"], ans: 3, explain: "&a + 1 points past the array; *(p - 1) is 40." },
+      { q: "6. Reading a float through an unrelated int* violates:", opts: ["ODR", "Strict aliasing / effective type", "Integer promotion", "Array decay"], ans: 1, explain: "Violating strict aliasing is Undefined Behavior." },
+      { q: "7. Difference between `const int *p` and `int * const p`?", opts: ["None", "Data read-only vs pointer read-only", "Reverse", "Only second valid"], ans: 1, explain: "const int *p protects pointee; int * const p protects address." },
+      { q: "8. File-scope `static` gives a variable:", opts: ["External linkage", "Internal linkage", "No linkage", "Dynamic linkage"], ans: 1, explain: "Internal linkage scopes the symbol to the translation unit." },
+      { q: "9. Output of SQUARE(2 + 3)?", code: '#define SQUARE(x) x * x
+printf("%d", SQUARE(2 + 3));', opts: ["25", "11", "10", "13"], ans: 1, explain: "Textual expansion gives 2 + 3 * 2 + 3 = 11." },
+      { q: "10. Worst-case time complexity of binary search?", opts: ["O(1)", "O(log n)", "O(n)", "O(n log n)"], ans: 1, explain: "Each comparison halves the search space." }
+    ];
+
+    var qBox = document.getElementById("quiz-container");
+    function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    questions.forEach(function (item, i) {
+      var div = document.createElement("div");
+      div.className = "quiz-card";
+      div.id = "qc-" + i;
+      div.innerHTML = '<p class="quiz-q">' + esc(item.q) + "</p>" +
+        (item.code ? '<pre class="quiz-code">' + esc(item.code) + "</pre>" : "") +
+        item.opts.map(function (o, idx) {
+          return '<label class="quiz-opt"><input type="radio" name="q' + i + '" value="' + idx + '" /><span>' + esc(o) + "</span></label>";
+        }).join("") +
+        '<div class="quiz-explain" id="qe-' + i + '" hidden></div>';
+      qBox.appendChild(div);
+    });
+
+    function gradeQuiz() {
+      var score = 0;
+      questions.forEach(function (item, i) {
+        var card = document.getElementById("qc-" + i);
+        var ex = document.getElementById("qe-" + i);
+        var checked = document.querySelector('input[name="q' + i + '"]:checked');
+        var ok = checked && Number(checked.value) === item.ans;
+        card.classList.remove("is-correct", "is-wrong");
+        card.classList.add(ok ? "is-correct" : "is-wrong");
+        if (ok) score++;
+        ex.hidden = false;
+        ex.textContent = (ok ? "Correct — " : "Answer: " + item.opts[item.ans] + ". ") + item.explain;
+      });
+      var banner = document.getElementById("score-banner");
+      banner.hidden = false;
+      document.getElementById("score-title").textContent = "Score: " + score + " / " + questions.length;
+      document.getElementById("score-sub").textContent =
+        score === questions.length ? "Professor-level mastery, Ma'am!" : "Thank you for teaching us to debug life, Ma'am!";
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('#quiz-container input[type="radio"]').forEach(function (r) { r.checked = false; });
+      questions.forEach(function (_, i) {
+        document.getElementById("qc-" + i).classList.remove("is-correct", "is-wrong");
+        document.getElementById("qe-" + i).hidden = true;
+      });
+      document.getElementById("score-banner").hidden = true;
+    }
+
+    // Cute Mini Game
+    var gCanvas = document.getElementById("game-canvas");
+    var gCtx = gCanvas && gCanvas.getContext ? gCanvas.getContext("2d") : null;
+    var basketX = 340, gScore = 0, gTime = 30, gDrops = [], gTimer = null, gLoop = null;
+    function moveBasket(dx) {
+      if (!gCanvas) return;
+      basketX = Math.max(0, Math.min(gCanvas.width - 110, basketX + dx));
+    }
+    if (gCanvas) {
+      gCanvas.addEventListener("pointermove", function (e) {
+        var r = gCanvas.getBoundingClientRect();
+        var x = ((e.clientX - r.left) / r.width) * gCanvas.width;
+        basketX = Math.max(0, Math.min(gCanvas.width - 110, x - 55));
+      });
+    }
+    function startGame() {
+      if (!gCtx) return;
+      clearInterval(gTimer); clearInterval(gLoop);
+      gScore = 0; gTime = 30; gDrops = [];
+      document.getElementById("game-score").textContent = "0";
+      document.getElementById("game-time").textContent = "30";
+      gTimer = setInterval(function () {
+        gTime--;
+        document.getElementById("game-time").textContent = String(gTime);
+        if (gTime <= 0) { clearInterval(gTimer); clearInterval(gLoop); }
+      }, 1000);
+      gLoop = setInterval(function () {
+        if (Math.random() < 0.35) {
+          gDrops.push({ x: 20 + Math.random() * (gCanvas.width - 40), y: -10, sym: Math.random() > 0.5 ? "1" : "0", v: 2.5 + Math.random() * 2.2 });
+        }
+        gCtx.clearRect(0, 0, gCanvas.width, gCanvas.height);
+        gCtx.fillStyle = "#2563eb";
+        gCtx.beginPath(); gCtx.roundRect(basketX, gCanvas.height - 34, 110, 20, 10); gCtx.fill();
+        gCtx.font = "bold 18px JetBrains Mono, monospace";
+        for (var i = gDrops.length - 1; i >= 0; i--) {
+          var d = gDrops[i]; d.y += d.v;
+          gCtx.fillStyle = "#0f172a"; gCtx.fillText(d.sym, d.x, d.y);
+          if (d.y >= gCanvas.height - 38 && d.x >= basketX && d.x <= basketX + 110) {
+            gScore++; document.getElementById("game-score").textContent = String(gScore); gDrops.splice(i, 1);
+          } else if (d.y > gCanvas.height) { gDrops.splice(i, 1); }
+        }
+      }, 30);
+    }
+  </script>
+</body>
+</html>
